@@ -22,7 +22,7 @@ struct ResearchProgress: Codable {
 }
 
 final class ZoteroResearchService {
-    private let executable = "/Users/a1-6/.local/bin/zot"
+    private let executable = NSHomeDirectory() + "/.local/bin/zot"
     private let queue = DispatchQueue(label: "tangdou.zotero", qos: .utility)
     func fetchRecent(limit: Int = 8, completion: @escaping (Result<[ZoteroPaper], Error>) -> Void) {
         queue.async {
