@@ -3,7 +3,7 @@
 A tiny fruit-fly family for your Mac desktop. / 住在 Mac 桌面的果蝇小家庭。
 
 **An early macOS companion fork of [DesktopFly](https://github.com/DenisSergeevitch/desktop-fly).**
-Real connectome-derived circuits meet explicitly designed pet mechanics.
+The main fly runs a neural circuit model derived from real connectome data. Feeding and breeding are game mechanics.
 
 ## 可以玩什么
 
@@ -19,7 +19,7 @@ Real connectome-derived circuits meet explicitly designed pet mechanics.
 
 每次运行最多 **3 只成虫、1 胎**。照料状态与家庭状态暂不跨启动保存。
 
-科研成长是本地可解释的积分系统：读一篇摘要 +20 分，100 分升一级；称号从“实验室新生”到“文献侦察员”“方法学助手”。下一步会加入阅读卡片、PDF 全文段落定位、研究主题技能树和可导出的阅读日志。
+科研成长是记在本地的积分：读一篇摘要加 20 分，满 100 分升一级；称号从“实验室新生”到“文献侦察员”“方法学助手”。下一步会加入阅读卡片、PDF 全文段落定位、研究主题技能树和可导出的阅读日志。
 主果蝇有神经回路模型；伴侣和后代使用规则行为。喂食和繁育是游戏机制，
 不表示神经模型已经学会进食、求偶或遗传。详见 [来源与科学边界](UPSTREAM.md)。
 
@@ -69,7 +69,7 @@ cd tangdou
 - **FlyWire 派生数据：CC BY-NC 4.0**，包含非商业限制。
 - **MaleCNS 派生数据：CC BY 4.0**。
 
-代码开源不意味着随附数据允许任意商业使用。
+代码可以商用，随附的 FlyWire 数据不行。
 详见 [LICENSE](LICENSE)、[数据许可](data/DATA_LICENSE.md) 和 [上游记录](UPSTREAM.md)。
 
 ## 下一步
