@@ -1133,7 +1133,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         setupStatusItem()
         petPanel = PetPanel(target: self)
         showPetPanel()
-        coordinator.startAutoResearch()
         careTimer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
             guard let self else { return }
             self.petPanel?.update(summary: (self.paused ? "已暂停 · 照料时间也暂停\n" : "") + self.coordinator.petSummary(),
@@ -1260,7 +1259,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     @objc func showPetPanel() { petPanel?.show() }
-    @objc func syncZotero() { coordinator.syncZotero { [weak self] message in self?.petPanel?.showMessage(message) } }
+    // Background reading is opt-in: it starts after the first manual sync, never at launch.
+    @objc func syncZotero() { coordinator.syncZotero { [weak self] message in self?.petPanel?.showMessage(message); self?.coordinator.startAutoResearch() } }
     @objc func readNextPaper() { coordinator.readNextPaper { [weak self] message in self?.petPanel?.showMessage(message) } }
     @objc func feedPet() {
         guard !paused else { showPetPanel(); return }

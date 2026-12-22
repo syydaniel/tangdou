@@ -1,53 +1,42 @@
-# 🪰 糖豆 Tangdou
+# 糖豆 Tangdou
 
-A tiny fruit-fly family for your Mac desktop. / 住在 Mac 桌面的果蝇小家庭。
+<!-- series:head 由 syydaniel/skills 生成，请到那边改 -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/tangdou-dark.svg"><img src="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/tangdou-light.svg" width="100%" alt="糖豆：养在 Mac 桌面上的一家果蝇"></picture>
+<!-- /series:head -->
 
-**An early macOS companion fork of [DesktopFly](https://github.com/DenisSergeevitch/desktop-fly).**
-The main fly runs a neural circuit model derived from real connectome data. Feeding and breeding are game mechanics.
+糖豆是一只养在 Mac 桌面上的果蝇，平时沿着窗口边上散步。鼠标凑过去它会躲，你打字、天黑、电脑发烫，它也会有反应。
 
-## 可以玩什么
+底子是 Denis Shiryaev 的 [DesktopFly](https://github.com/DenisSergeevitch/desktop-fly)：科学家把真实果蝇的神经元一个个连成了图，他拿其中一小部分来控制这只果蝇怎么动。我在上面加了喂食、找伴侣和生小果蝇，还有一个陪我读文献的模式。
 
-- **桌面散步**：它会停在窗口边缘，鼠标靠近、你在打字、天黑了或者电脑发热，它都能感觉到。
-- **照料面板**：从菜单栏打开，关掉以后糖豆还是会在桌面上活动。
-- **手喂糖水**：点击「喂一滴糖水」，食物会用橙色圈标出来。主果蝇落地以后花 5 秒吃完，如果受惊了会先逃走。它不会自己找过来。
-- **桌面食物**：糖豆饥饿时会自动在桌面生成糖水或花；它会根据距离自己转向、走过去，靠近后进食。食物是可见的橙色/粉色小标记，暂时每次只生成一份。
-- **休息与定位**：「休息一下」让主果蝇休息；「找到糖豆」显示 6 秒薄荷色圆圈。
-- **小家庭**：先「找个伴侣」，再「模拟繁育」。求偶 15 秒 → 卵 30 秒 → 幼虫 45 秒 → 蛹 45 秒 → 增加一只成虫。桌面显示简化的卵/幼虫/蛹标记。
-- **神经观察**：打开原项目的大脑窗口，观察活动并刺激选定区域。
-- **科研模式**：点击“同步 Zotero”读取本机 Zotero 题录；“读下一篇”显示摘要并增加科研成长积分。读取只走 Zotero 7 的本地只读 API，不上传文献。
-- **暂停**：暂停桌面模拟、饱腹变化和繁育进度。
+![糖豆](assets/fly.png)
 
-每次运行最多 **3 只成虫、1 胎**。照料状态与家庭状态暂不跨启动保存。
+## 养它
 
-科研成长是记在本地的积分：读一篇摘要加 20 分，满 100 分升一级；称号从“实验室新生”到“文献侦察员”“方法学助手”。下一步会加入阅读卡片、PDF 全文段落定位、研究主题技能树和可导出的阅读日志。
-只有主果蝇用了神经回路模型，伴侣和后代是按规则动的。喂食和繁育是游戏机制，
-神经模型并没有学会进食、求偶或者遗传。详见 [来源与科学边界](UPSTREAM.md)。
+从菜单栏的 🪰 打开照料面板。
 
-## 本机运行
+- **喂糖水。** 点「喂一滴糖水」，食物旁边会有一个橙色的圈。糖豆走过去，花 5 秒吃完，中途吓到了会先跑掉。饿的时候桌面上也会自己冒出糖水或者花，它会走过去吃。
+- **找不到它了**就点「找到糖豆」，它身边会亮一个薄荷色的圈，亮 6 秒。
+- **一家子。** 先「找个伴侣」，再点「模拟繁育」。从卵到幼虫、蛹，再到飞出来一只新的，两分钟多一点。连糖豆自己在内，最多三只。
+- **看它的脑子。** 可以打开神经活动的窗口，点一块区域刺激一下试试。
+- **科研模式。** 点「同步 Zotero」，它就开始读你电脑上 Zotero 里的文献，每 45 秒一篇，也可以点「读下一篇」催它。读一篇摘要加 20 分，读到 PDF 全文再加 80 分，一百分升一级，从「实验室新生」开始。只在本机读，文献不会传出去。要先装一个叫 `zot` 的小工具：`uv tool install pyzotero-cli`。
 
-需要 macOS 13+、Xcode Command Line Tools（Swift 5.9+）。
+关掉以后，它吃得饱不饱、家里有几只，下次打开就不记得了，这个还没有做。
 
-```sh
+## 装上
+
+要 macOS 13 以上和 Xcode 命令行工具：
+
+```bash
 git clone https://github.com/syydaniel/tangdou.git
 cd tangdou
 ./package.sh
 ```
 
-在 Finder 打开 `dist/Tangdou.app`。菜单栏 **🪰 糖豆** 可以重新打开照料面板或退出。
-打包脚本只作本地临时签名，不含 Apple Developer ID 签名或公证。
-构建目标为当前 Mac 架构、最低 macOS 13；“macOS 13+”来自上游要求，
-并不表示已在所有旧版系统测试。Windows 子目录是未改动的上游版本。
+然后在 Finder 里打开 `dist/Tangdou.app`。[Releases](../../releases) 里有几个早期打好的包，科研模式在别人的电脑上用不了，还是自己编译的好。最低写的是 macOS 13，这个是跟着原项目来的，旧系统我没有试过。`windows/` 那个文件夹是原项目的 Windows 版，我没有动。
 
-也可运行裸可执行文件（数据需留在旁边）：
+不想打包的话 `./build.sh` 再 `./DesktopFly` 也能跑。改完代码可以跑一遍自检：
 
-```sh
-./build.sh
-./DesktopFly
-```
-
-## 检查
-
-```sh
+```bash
 ./DesktopFly --caretest
 ./DesktopFly --familytest
 ./DesktopFly --simtest
@@ -55,28 +44,14 @@ cd tangdou
 ./DesktopFly --locomotortest
 ```
 
-## 隐私与资源
+## 哪些是真的，哪些是游戏
 
-桌宠运行代码无网络请求、无云模型、无 API key。构建/源码下载需要网络。
-沿用上游窗口边界、鼠标和事件闲置时间接口，不采集屏幕图像或输入文字。
-不注册开机启动，不修改系统安全设置；所有文件可以放在任意自选目录。
-桌面默认 60 FPS；神经和机械积分仍使用上游固定时间步。
-资源占用取决于显示器和硬件，尚未做长期功耗评估。
+只有主果蝇用了神经回路，668 个 FlyWire 的神经元加上 1045 个 MaleCNS 的。伴侣和小果蝇是照着写好的规则动的。吃东西、求偶、繁育都是我加的游戏，那套回路并没有学会这些。详细的来源和边界写在 [UPSTREAM.md](UPSTREAM.md)。
 
-## 开源与数据许可
+它只知道你在打字，不知道打的是什么。不联网，也不截屏。
 
-- **代码：MIT**，保留原作者 Denis Shiryaev 的版权与署名。
-- **FlyWire 派生数据：CC BY-NC 4.0**，包含非商业限制。
-- **MaleCNS 派生数据：CC BY 4.0**。
+## 许可
 
-代码可以商用，随附的 FlyWire 数据不行。
-详见 [LICENSE](LICENSE)、[数据许可](data/DATA_LICENSE.md) 和 [上游记录](UPSTREAM.md)。
+代码是 MIT，保留了原作者 Denis Shiryaev 的版权。数据要分开看：FlyWire 那份是 CC BY-NC 4.0，不能商用；MaleCNS 那份是 CC BY 4.0。见 [LICENSE](LICENSE) 和 [data/DATA_LICENSE.md](data/DATA_LICENSE.md)。
 
-## 下一步
-
-- 保存家庭进度与名字；支持把后代移入独立饲养盒。
-- 加入食物位置和寻路，比较规则寻路与神经驱动寻路。
-- 为伴侣/后代各自运行独立回路，再考虑明确标注的参数遗传实验。
-- 增加完整英文界面和可选低功耗模式。
-
-欢迎改进。反馈请附 macOS 版本、Mac 芯片、复现步骤；不要上传私人窗口内容。
+<sub>In English: a small family of fruit flies that lives on your Mac desktop, forked from DesktopFly. The main fly is driven by a circuit model built from real connectome data. Feeding and breeding are game rules I added on top.</sub>

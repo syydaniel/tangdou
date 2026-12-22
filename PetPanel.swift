@@ -55,7 +55,7 @@ final class PetPanel {
         let familyNote = NSTextField(wrappingLabelWithString: "加速生命周期：求偶 → 卵 → 幼虫 → 蛹 → 成虫\n约 2 分 15 秒一代，最多 3 只。伴侣与后代\n由行为规则驱动；这不是生殖神经模拟。")
         familyNote.font = .systemFont(ofSize: 11)
         familyNote.textColor = NSColor(calibratedWhite: 0.35, alpha: 1)
-        let researchNote = NSTextField(wrappingLabelWithString: "科研成长：本地读取 Zotero 题录、摘要和 PDF 全文。\n不上传文献；成长积分来自阅读动作。")
+        let researchNote = NSTextField(wrappingLabelWithString: "科研成长：本地读取 Zotero 题录、摘要和 PDF 全文。\n点同步后每 45 秒自动读一篇；不上传文献。")
         researchNote.font = .systemFont(ofSize: 11); researchNote.textColor = NSColor(calibratedWhite: 0.35, alpha: 1)
         let researchRow = NSStackView(views: [sync, read]); researchRow.spacing = 8
         let stack = NSStackView(views: [title, note, status, row, foodNote, familyRow, familyNote, researchRow, researchStatus, researchNote, row2, row3])

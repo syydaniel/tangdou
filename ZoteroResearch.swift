@@ -35,7 +35,8 @@ final class ZoteroResearchService {
                     let attachment = try? self.run(["--local", "--library-id", "0", "--library-type", "user", "items", "children", item.key, "--output", "json"])
                     let children = attachment.flatMap { try? JSONDecoder().decode([ChildItem].self, from: $0) } ?? []
                     let pdf = children.first { $0.data.itemType == "attachment" && $0.data.contentType == "application/pdf" }
-                    papers.append(ZoteroPaper(key: item.key, title: item.data.title.isEmpty ? "无标题" : item.data.title, authors: item.data.creators.map { $0.name ?? [$0.firstName, $0.lastName].compactMap{$0}.joined(separator: " ") }.joined(separator: ", "), abstractText: item.data.abstractNote, attachmentKey: pdf?.key, fullText: nil))
+                    let title = item.data.title ?? ""
+                    papers.append(ZoteroPaper(key: item.key, title: title.isEmpty ? "无标题" : title, authors: (item.data.creators ?? []).map { $0.name ?? [$0.firstName, $0.lastName].compactMap{$0}.joined(separator: " ") }.joined(separator: ", "), abstractText: item.data.abstractNote ?? "", attachmentKey: pdf?.key, fullText: nil))
                 }
                 DispatchQueue.main.async { completion(.success(papers)) }
             } catch { DispatchQueue.main.async { completion(.failure(error)) } }
@@ -46,14 +47,19 @@ final class ZoteroResearchService {
     }
     private func run(_ args: [String]) throws -> Data {
         let p = Process(); p.executableURL = URL(fileURLWithPath: executable); p.arguments = args
-        let out = Pipe(); let err = Pipe(); p.standardOutput = out; p.standardError = err; try p.run(); p.waitUntilExit()
-        guard p.terminationStatus == 0 else { throw NSError(domain: "Zotero", code: Int(p.terminationStatus), userInfo: [NSLocalizedDescriptionKey: String(data: err.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? "Zotero command failed"]) }
-        return out.fileHandleForReading.readDataToEndOfFile()
+        let out = Pipe(); let err = Pipe(); p.standardOutput = out; p.standardError = err; try p.run()
+        // Drain both pipes before waiting: zot blocks once a pipe buffer (64 KB) is full.
+        var errData = Data(); let group = DispatchGroup()
+        DispatchQueue.global(qos: .utility).async(group: group) { errData = err.fileHandleForReading.readDataToEndOfFile() }
+        let outData = out.fileHandleForReading.readDataToEndOfFile()
+        group.wait(); p.waitUntilExit()
+        guard p.terminationStatus == 0 else { throw NSError(domain: "Zotero", code: Int(p.terminationStatus), userInfo: [NSLocalizedDescriptionKey: String(data: errData, encoding: .utf8) ?? "Zotero command failed"]) }
+        return outData
     }
     private struct ZoteroItem: Codable { let key: String; let data: ItemData }
     private struct ChildItem: Codable { let key: String; let data: ChildData }
     private struct ChildData: Codable { let itemType: String; let contentType: String? }
-    private struct ItemData: Codable { let title: String; let abstractNote: String; let itemType: String; let creators: [Creator] }
+    private struct ItemData: Codable { let title: String?; let abstractNote: String?; let itemType: String; let creators: [Creator]? }
     private struct Creator: Codable { let firstName: String?; let lastName: String?; let name: String? }
     private struct ZoteroFullText: Codable { let content: String }
 }
